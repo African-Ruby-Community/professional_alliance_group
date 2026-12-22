@@ -47,19 +47,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4.13"
           bundler-cache: true
 
       # --- NEW STEP: Setup Node.js for JavaScript minification ---
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20' # Recommended stable Node.js version
+          node-version: 'lts/*'
       # --- END NEW STEP ---
 
       - name: Update _config.yml ⚙️
