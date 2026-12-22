@@ -1,0 +1,12 @@
+{%- assign group = site.data.new_remote.about_the_group[0] -%}
+<section class="cta">
+  <div class="wrap">
+    <h2 data-lines>Building something that crosses a border?</h2>
+    <div>
+      <p>Tell us what you are working on and where. We will point you to the members who know that ground.</p>
+      {%- if group['Email Address'] and group['Email Address'] != '' %}
+      <a class="button" href="mailto:{{ group['Email Address'] }}">Email the group</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>

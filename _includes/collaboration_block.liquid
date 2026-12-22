@@ -1,43 +1,22 @@
-<div class="schedule-block">
-    <div class="inner-box">
-        <div class="inner">
-            <div class="date">March 2025</div>
+{%- comment -%}
+  The Sheet writes lists straight after a line ending in a colon. Kramdown needs a blank line there.
+{%- endcomment -%}
+{%- capture list_start %}:
+- {% endcapture -%}
+{%- capture list_fixed %}:
 
-            <div class="speakers-container">
-                {% for member in include.collaboration['collaborators'] %}
-                    <div class="speaker-info">
-                        <figure class="thumb">
-                            <a href="{{ member.permalink }}" target="_blank">
-                                <img src="{{ member['Image URL'] }}" alt="{{ member['Full Name'] }}"/>
-                            </a>
-                        </figure>
-
-                        <a href="{{ member.permalink }}" target="_blank">
-                            <h5 class="name">{{ member['Full Name'] }}</h5>
-                        </a>
-                </div>
-                {% endfor %}
-            </div>
-
-            <h4>
-                <a href="#" class="collaboration-link" 
-                   data-name="{{ include.collaboration['Name'] | escape }}" 
-                   data-short-desc="{{ include.collaboration['Short Decription'] | escape }}" 
-                   data-long-desc="{{ include.collaboration['Long Decription'] | escape }}"
-                   data-collaborators="{{ include.collaboration['collaborators'] | jsonify | escape }}">
-                    {{ include.collaboration['Name'] }}
-                </a>
-            </h4>
-
-            <div class="text">{{ include.collaboration['Short Decription'] }}</div>
-
-            <div class="btn-box">
-                <a href="#" class="theme-btn collaboration-link" 
-                   data-name="{{ include.collaboration['Name'] | escape }}" 
-                   data-short-desc="{{ include.collaboration['Short Decription'] | escape }}" 
-                   data-long-desc="{{ include.collaboration['Long Decription'] | escape }}"
-                   data-collaborators="{{ include.collaboration['collaborators'] | jsonify | escape }}">Read More</a>
-            </div>
-        </div>
+- {% endcapture -%}
+{%- assign collaboration = include.collaboration -%}
+<article class="collaboration" id="{{ collaboration['Name'] | slugify }}">
+  <div class="collaboration-people">
+    {% include collaborators.liquid people=collaboration.collaborators %}
+  </div>
+  <div class="collaboration-copy">
+    <p class="collaboration-date">{{ collaboration['Date'] | escape }}</p>
+    <h2>{{ collaboration['Name'] | escape }}</h2>
+    <p class="lead">{{ collaboration['Short Decription'] | escape }}</p>
+    <div class="prose">
+      {{ collaboration['Long Decription'] | replace: list_start, list_fixed | markdownify }}
     </div>
-</div>
+  </div>
+</article>

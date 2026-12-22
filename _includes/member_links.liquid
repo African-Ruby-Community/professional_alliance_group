@@ -1,0 +1,9 @@
+{%- assign link_columns = 'Website 1,Website 2,Social Media Link 1,Social Media Link 2' | split: ',' -%}
+<ul class="link-list">
+  {%- for column in link_columns -%}
+  {%- assign link_url = include.member[column] | strip -%}
+  {%- if link_url != '' %}
+  <li><a href="{{ link_url | escape }}" target="_blank" rel="noopener noreferrer">{% include link_label.liquid link=link_url %}</a></li>
+  {%- endif -%}
+  {%- endfor %}
+</ul>

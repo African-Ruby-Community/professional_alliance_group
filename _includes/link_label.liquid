@@ -1,0 +1,9 @@
+{%- if include.link contains 'linkedin.com' -%}LinkedIn
+{%- elsif include.link contains '//x.com' or include.link contains 'twitter.com' -%}X
+{%- elsif include.link contains 'instagram.com' -%}Instagram
+{%- elsif include.link contains 'facebook.com' -%}Facebook
+{%- elsif include.link contains 'amazon.' -%}Amazon
+{%- else -%}
+{%- assign host = include.link | split: '//' | last | split: '/' | first | remove: 'www.' -%}
+{{ host | escape }}
+{%- endif -%}
