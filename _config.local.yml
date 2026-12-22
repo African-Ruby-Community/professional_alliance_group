@@ -49,6 +49,7 @@ markdown: kramdown
 # Plugins to use with Jekyll
 plugins:
   - jekyll-sitemap
+  - jekyll-datapage-generator
 #  - jekyll-minifier
   - jekyll-assets
   - jekyll-terser
@@ -127,6 +128,8 @@ minifier:
 # their entries' file path in the `include:` list.
 #
 exclude:
+  - service_acc.json
+  - public/
   - 2017speakers/
   - Makefile
   - Gemfile

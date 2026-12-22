@@ -144,6 +144,8 @@ terser:
 # their entries' file path in the `include:` list.
 #
 exclude:
+  - service_acc.json
+  - public/
   - 2017speakers/
   - Makefile
   - Gemfile

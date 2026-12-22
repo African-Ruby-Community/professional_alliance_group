@@ -31,6 +31,10 @@ SHEETS = begin
     raw.split(',').map(&:strip)
   end
 end
+# Member contact details stay in the Google Sheet. They are never written to the site's data files.
+PRIVATE_MEMBER_COLUMN = /e-?mail|whatsapp|phone|mobile/i
+# The only member fields that collaboration pages need. Everything else is left out.
+COLLABORATOR_FIELDS = ['Full Name', 'Headline', 'Image URL', 'permalink'].freeze
 SCOPE = ['https://www.googleapis.com/auth/spreadsheets.readonly'].freeze
 
 # Authorize with service account
@@ -89,7 +93,7 @@ def map_collaborators(item, members_by_number)
   return unless members_by_number && item['Collaborators'] && !item['Collaborators'].to_s.strip.empty?
 
   codes = item['Collaborators'].split(',').map(&:strip)
-  item['collaborators'] = codes.map { |code| members_by_number[code] }.compact
+  item['collaborators'] = codes.filter_map { |code| members_by_number[code]&.slice(*COLLABORATOR_FIELDS) }
 end
 
 def process_sheet_data(data, members_by_number)
@@ -98,6 +102,10 @@ def process_sheet_data(data, members_by_number)
     generate_member_permalink(item)
     map_collaborators(item, members_by_number)
   end
+end
+
+def remove_private_member_columns(data)
+  data.each { |member| member.reject! { |column, _value| column.to_s.match?(PRIVATE_MEMBER_COLUMN) } }
 end
 
 def requires_collaborator_resolution?(sheet)
@@ -120,6 +128,7 @@ SHEETS.each do |sheet|
   members_by_number = requires_collaborator_resolution?(sheet) ? load_members_index : nil
 
   process_sheet_data(data, members_by_number)
+  remove_private_member_columns(data) if sheet.to_s.downcase == 'members'
 
   # Save data to a json data file
   File.write("#{DATA_FOLDER}/#{sheet}.json", JSON.pretty_generate(data))
