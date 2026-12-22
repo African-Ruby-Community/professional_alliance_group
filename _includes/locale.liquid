@@ -1,0 +1,23 @@
+{%- comment -%} Sets the language, its text, and its Sheet data for the current page. {%- endcomment -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign prefix = '' -%}
+{%- assign sheets = site.data.new_remote -%}
+{%- assign group = sheets.about_the_group[0] -%}
+{%- assign members = sheets.members -%}
+{%- assign collaborations = sheets.collaborations -%}
+{%- if lang != 'en' -%}
+  {%- assign prefix = '/' | append: lang -%}
+  {%- assign key = 'members_' | append: lang -%}
+  {%- assign members = sheets[key] | default: members -%}
+  {%- assign key = 'collaborations_' | append: lang -%}
+  {%- assign collaborations = sheets[key] | default: collaborations -%}
+  {%- assign key = 'about_the_group_' | append: lang -%}
+  {%- assign group = sheets[key][0] | default: group -%}
+{%- endif -%}
+{%- assign about_text = group['About the Group'] -%}
+{%- if lang != 'en' and t.about_the_group -%}
+  {%- assign translated_about = group['About the Group (FR)'] | default: '' | strip -%}
+  {%- if translated_about == '' -%}{%- assign about_text = t.about_the_group -%}{%- endif -%}
+{%- endif -%}
+{%- assign about_text = about_text | remove: 'Prudentia et Creativitas.' | strip -%}

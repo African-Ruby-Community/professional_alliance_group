@@ -1,0 +1,14 @@
+---
+layout: application
+---
+{%- include locale.liquid -%}
+<header class="page-head wrap">
+  <h1 data-lines>{{ t.members }}</h1>
+  <p class="lead">{{ t.members_text }}</p>
+</header>
+<section class="wrap member-grid" aria-label="{{ t.profiles_label }}">
+  {%- for member in members %}
+  {% include member_block.liquid member=member bio=true %}
+  {%- endfor %}
+</section>
+{% include cta.liquid %}

@@ -1,0 +1,21 @@
+---
+layout: application
+---
+{%- include locale.liquid -%}
+<header class="page-head wrap">
+  <h1 data-lines>{{ t.about_title }}</h1>
+</header>
+<section class="wrap about-intro">
+  <img src="{{ '/images/about_members.webp' | relative_url }}" alt="{{ t.about_photo_alt }}" width="1184" height="864">
+  <p class="lead">{{ about_text | escape }}</p>
+</section>
+<section class="dark" data-slope>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-lines>{{ t.what_we_do }}</h2>
+      <p>{{ t.motto_intro }} <span lang="la">Prudentia et Creativitas</span>{% if lang == "fr" %}&nbsp;{% endif %}: {{ t.motto_meaning }}</p>
+    </div>
+    {% include pillars.liquid %}
+  </div>
+</section>
+{% include cta.liquid %}

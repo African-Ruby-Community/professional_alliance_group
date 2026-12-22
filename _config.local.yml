@@ -49,27 +49,8 @@ markdown: kramdown
 # Plugins to use with Jekyll
 plugins:
   - jekyll-sitemap
-#  - jekyll-minifier
-  - jekyll-assets
+  - jekyll-datapage-generator
   - jekyll-terser
-
-# Asset settings
-assets:
-  debug: false
-  compress:
-    css:
-      development: false
-      production: true
-    js:
-      development: true
-      production: true
-#  js_compressor:
-#    uglifier:
-#      harmony: true
-  css_compressor: sass
-  sources:
-    - _assets/javascripts
-    - _assets/stylesheets
 
 # Collections of content
 collections:
@@ -127,6 +108,17 @@ minifier:
 # their entries' file path in the `include:` list.
 #
 exclude:
+  - service_acc.json
+  - README.md
+  - DEVELOPMENT.md
+  - LICENSE
+  - Dockerfile
+  - Rakefile
+  - purgecss.config.js
+  - bin/
+  - assets/fonts/flaticon.html
+  - error-page.html
+  - public/
   - 2017speakers/
   - Makefile
   - Gemfile

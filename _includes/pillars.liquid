@@ -1,0 +1,9 @@
+<div class="pillars">
+  {%- for pillar in t.pillars %}
+  <div class="pillar{% if forloop.first %} is-open{% endif %}">
+    <h3><button type="button" aria-expanded="{{ forloop.first }}" aria-controls="pillar-{{ forloop.index }}"><span>{{ pillar.title }}</span></button></h3>
+    <div class="pillar-body" id="pillar-{{ forloop.index }}"><p>{{ pillar.text }}</p></div>
+    {% include mark.liquid %}
+  </div>
+  {%- endfor %}
+</div>

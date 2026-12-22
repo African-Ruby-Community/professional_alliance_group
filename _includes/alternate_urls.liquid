@@ -1,0 +1,6 @@
+{%- comment -%} Finds this page's address in each language. Empty when the page has no translation. {%- endcomment -%}
+{%- assign url_en = '' -%}{%- assign url_fr = '' -%}
+{%- if page.translated or page['Full Name'] -%}
+  {%- if page.lang == 'fr' -%}{%- assign url_en = page.url | remove_first: '/fr' -%}{%- else -%}{%- assign url_en = page.url -%}{%- endif -%}
+  {%- assign url_fr = '/fr' | append: url_en -%}
+{%- endif -%}

@@ -2,29 +2,23 @@
 
 source 'https://rubygems.org'
 
-gem 'csv'
+ruby '>= 4.0'
+
+gem 'jekyll', '~> 4.4'
+gem 'jekyll-datapage-generator', '~> 1.4'
+gem 'jekyll-sitemap', '~> 1.4'
+gem 'jekyll-terser', '~> 1.0'
+
+# Liquid 4 needs this but does not declare it, and Ruby 3.4 and later do not load it by default
+gem 'bigdecimal'
+
+# Google Sheets sync
 gem 'dotenv', '~> 3.1'
-gem 'execjs'
-gem 'jekyll', '4.4'
-gem 'jekyll-assets'
-gem 'jekyll-datapage-generator'
-gem 'jekyll-minifier'
-gem 'jekyll_plugin_logger'
-gem 'jekyll-sitemap'
-gem 'jekyll-terser'
-gem 'sassc'
-gem 'sprockets'
+gem 'google-apis-sheets_v4', '~> 0.45'
+gem 'googleauth', '~> 1.18'
+gem 'jekyll_plugin_logger', '~> 2.1'
 
-# Google sheet gems
-gem 'google-api-client', '~> 0.53.0'
-gem 'google-apis-drive_v3', '~> 0.41'
-gem 'google-apis-sheets_v4', '~> 0.41'
-gem 'googleauth', '~> 1.14'
-gem 'mini_magick', '~> 4.12'
-
-# Development gems for better IDE support
 group :development do
-  gem 'rubocop', '~> 1.57'
-  gem 'rubocop-jekyll', '~> 0.13'
-  gem 'ruby-lsp', '~> 0.12'
+  gem 'rubocop', '~> 1.93', require: false
+  gem 'ruby-lsp', '~> 0.26', require: false
 end

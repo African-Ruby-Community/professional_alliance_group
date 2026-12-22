@@ -11,12 +11,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: 3.4.4
         bundler-cache: true
 
     - name: Install dependencies
@@ -27,6 +26,9 @@ jobs:
         mkdir -p _data/new_remote
         if [ ! -f "_data/new_remote/members.json" ]; then
           echo '[]' > _data/new_remote/members.json
+        fi
+        if [ ! -f "_data/new_remote/members_fr.json" ]; then
+          echo '[]' > _data/new_remote/members_fr.json
         fi
 
     - name: Run RuboCop

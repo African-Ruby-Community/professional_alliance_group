@@ -1,0 +1,52 @@
+# Site text in English. Keep the same keys in every language file.
+locale: en_GB
+skip: Skip to content
+menu: Menu
+close: Close
+main_nav: Main
+home_label: Admanus Group home
+switch_to: Français
+switch_code: fr
+about: About
+members: Members
+collaborations: Collaborations
+
+hero_title: Founders across borders, building together.
+hero_text: Admanus Group connects founders and operators in Africa, the UK, and the Caribbean, so good ventures get built with the right people.
+meet_members: Meet the members
+see_collaborations: See our collaborations
+countries: Countries
+photo_alt: Funke Michaels stands to speak on a panel at the London School of Economics
+photo_caption: Funke Michaels speaking at the London School of Economics.
+pillars_title: We turn the science of business into art.
+pillars_text: Four habits shape how members work with each other and with partners.
+team_up: When members team up
+read_collaboration: Read about this collaboration
+people_title: The people you would work with
+all_profiles: All member profiles
+profiles_label: Member profiles
+
+pillars:
+  - title: Strategic entrepreneurship
+    text: We help founders build thriving, insight-driven ventures through strategic guidance and hands-on support.
+  - title: Frugal innovation
+    text: We create practical, impactful solutions by being resourceful with what is already at hand.
+  - title: Global collaboration
+    text: We bring together founders and partners across Africa, the UK, and the Caribbean.
+  - title: Learning and teaching
+    text: We keep growing by sharing knowledge and mentoring one another.
+
+members_text: Founders, executives, and specialists you can build with. Open a profile to see their background and how to reach them.
+collaborations_text: What happens when members bring their networks and skills to the same problem.
+no_collaborations: New collaborations will appear here.
+about_title: A practical, global collective of founders
+about_photo_alt: Three Admanus Group members smiling in a lecture theatre
+what_we_do: What we do
+motto_meaning: "prudence and creativity, held together."
+motto_intro: Our motto is
+portrait_of: Portrait of
+collaboration_label: Collaboration
+
+cta_title: Building something that crosses a border?
+cta_text: Tell us what you are working on and where. We will point you to the members who know that ground.
+cta_button: Email the group

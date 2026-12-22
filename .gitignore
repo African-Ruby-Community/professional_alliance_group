@@ -65,9 +65,6 @@ _site
 .sass-cache
 .jekyll-metadata
 
-# Ignore Gemfile.lock to avoid contributors pushing different versions
-Gemfile.lock
-
 # Ignore ruby version files (except .ruby-version)
 .ruby-*
 !.ruby-version

@@ -1,0 +1,82 @@
+---
+layout: application
+---
+{%- include locale.liquid -%}
+{%- assign about_first = about_text | split: '. ' | first -%}
+{%- assign about_rest = about_text | remove_first: about_first | remove_first: '. ' -%}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>{{ t.hero_title }}</h1>
+      <p class="lead">{{ t.hero_text }}</p>
+      <div class="actions">
+        <a class="button" href="{{ prefix | append: '/members' | relative_url }}">{{ t.meet_members }}</a>
+        <a class="text-link" href="{{ prefix | append: '/collaborations' | relative_url }}">{{ t.see_collaborations }}</a>
+      </div>
+    </div>
+    {% include mark.liquid class="hero-mark" %}
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p class="statement-text" data-words>{{ about_first | escape }}.</p>
+    <div class="statement-aside">
+      {%- if group['No of Members'] %}
+      <dl class="figures">
+        <div><dt>{{ t.members }}</dt><dd>{{ group['No of Members'] }}</dd></div>
+        <div><dt>{{ t.countries }}</dt><dd>{{ group['No of Countries'] }}</dd></div>
+      </dl>
+      {%- endif %}
+      <p>{{ about_rest | escape }}</p>
+    </div>
+  </div>
+</section>
+
+<figure class="opening">
+  <div class="opening-frame"><img src="{{ '/images/funke_lse_image.webp' | relative_url }}" alt="{{ t.photo_alt }}" width="1800" height="1200" loading="lazy"></div>
+  <figcaption class="wrap">{{ t.photo_caption }}</figcaption>
+</figure>
+
+<section class="dark" data-slope>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-lines>{{ t.pillars_title }}</h2>
+      <p>{{ t.pillars_text }}</p>
+    </div>
+    {% include pillars.liquid %}
+  </div>
+</section>
+
+{%- if collaborations.size > 0 %}
+<section class="featured">
+  <div class="wrap">
+    <h2 data-lines>{{ t.team_up }}</h2>
+    {%- for collaboration in collaborations limit: 2 %}
+    <article class="pairing">
+      {% include collaborators.liquid people=collaboration.collaborators %}
+      <div>
+        <p class="collaboration-date">{% include date.liquid item=collaboration %}</p>
+        <h3{% include lang_attr.liquid item=collaboration column="Name" %}>{{ collaboration['Name'] | escape }}</h3>
+        <p{% include lang_attr.liquid item=collaboration column="Short Decription" %}>{{ collaboration['Short Decription'] | escape }}</p>
+        <a class="text-link" href="{{ prefix | append: '/collaborations' | relative_url }}#{{ collaboration['Name'] | slugify }}">{{ t.read_collaboration }}</a>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="people">
+  <div class="wrap section-head">
+    <h2 data-lines>{{ t.people_title }}</h2>
+    <a class="text-link" href="{{ prefix | append: '/members' | relative_url }}">{{ t.all_profiles }}</a>
+  </div>
+  <div class="people-row" tabindex="0" role="region" aria-label="{{ t.profiles_label }}">
+    {%- for member in members limit: 8 %}
+    {% include member_block.liquid member=member %}
+    {%- endfor %}
+  </div>
+</section>
+
+{% include cta.liquid %}

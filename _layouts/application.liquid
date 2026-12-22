@@ -1,27 +1,17 @@
+{%- include locale.liquid -%}
+{%- include alternate_urls.liquid -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 {% include head.liquid %}
 <body>
-<div class="page-wrapper">
-    <!-- Header and Navigation-->
-    {% include navigation.liquid %}
-
-    <!-- Content -->
-    <div class="content-wrapper">
-        {{ content }}
-    </div>
-
-    <!-- Footer -->
-    {% include footer.liquid %}
-</div>
-
-<!--Scroll to top-->
-<div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-angle-double-up"></span></div>
-
-<!-- Theme Toggle -->
-{% include theme-toggle.liquid %}
-
-{% include js.liquid %}
-<!--<script src="{{ site.basesurl }}/assets/javascripts/application.js"></script>-->
+  {% include navigation.liquid %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.liquid %}
+  <script src="{{ '/assets/js/lib/gsap.min.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/lib/ScrollTrigger.min.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/lib/SplitText.min.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/admanus.js' | relative_url }}"></script>
 </body>
 </html>

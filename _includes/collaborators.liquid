@@ -1,0 +1,14 @@
+<ul class="collaborators">
+  {%- for member in include.people %}
+  <li>
+    <a href="{{ member.permalink | relative_url }}">
+      {%- if member['Image URL'] and member['Image URL'] != '' %}
+      <img src="{{ member['Image URL'] }}" alt="" loading="lazy" referrerpolicy="no-referrer" width="240" height="240">
+      {%- else %}
+      <div class="collaborator-blank">{% include mark.liquid %}</div>
+      {%- endif %}
+      <span>{{ member['Full Name'] | escape }}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

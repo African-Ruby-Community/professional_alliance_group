@@ -1,8 +1,8 @@
 name: Deploy site
 
 on:
-  # schedule:
-   # - cron: "0 * * * *" # runs once per hour, on the hour
+  schedule:
+    - cron: "17 3 * * *" # once a day at 03:17 UTC, to publish changes made in the Google Sheet
   push:
     branches:
       - test
@@ -47,28 +47,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          # Scheduled and manual runs always build test, the branch the live site is published from.
+          ref: ${{ contains(fromJSON('["schedule", "workflow_dispatch"]'), github.event_name) && 'test' || github.ref }}
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4.4"
           bundler-cache: true
 
       # --- NEW STEP: Setup Node.js for JavaScript minification ---
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20' # Recommended stable Node.js version
+          node-version: 'lts/*'
       # --- END NEW STEP ---
-
-      - name: Update _config.yml ⚙️
-        uses: fjogeleit/yaml-update-action@main
-        with:
-          commitChange: false
-          valueFile: "_config.yml"
-          propertyPath: "giscus.repo"
-          value: ${{ github.repository }}
 
       - name: Sync Google Sheets and Generate Files 🔄
         env:
@@ -83,10 +77,6 @@ jobs:
       - name: Install and Build 🔧
         run: |
           bundle exec jekyll build
-      - name: Purge unused CSS 🧹
-        run: |
-          npm install -g purgecss
-          purgecss -c purgecss.config.js
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
