@@ -2,7 +2,7 @@ name: Deploy site
 
 on:
   schedule:
-   - cron: "0 * * * *" # runs once per hour, on the hour
+    - cron: "17 3 * * *" # once a day at 03:17 UTC, to publish changes made in the Google Sheet
   push:
     branches:
       - test
@@ -48,6 +48,9 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
+        with:
+          # Scheduled runs start from main. Build test, the branch the live site is published from.
+          ref: ${{ github.event_name == 'schedule' && 'test' || github.ref }}
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
