@@ -1,0 +1,69 @@
+# Site text in French. Keep the same keys in every language file.
+locale: fr_FR
+skip: Aller au contenu
+menu: Menu
+close: Fermer
+main_nav: Navigation principale
+home_label: Accueil d’Admanus Group
+switch_to: English
+switch_code: en
+about: À propos
+members: Membres
+collaborations: Collaborations
+
+hero_title: Entreprendre ensemble, par-delà les frontières.
+hero_text: Admanus Group met en relation des entrepreneurs et des dirigeants d’Afrique, du Royaume-Uni et des Caraïbes, pour que les bons projets se construisent avec les bonnes personnes.
+meet_members: Découvrir les membres
+see_collaborations: Voir nos collaborations
+countries: Pays
+photo_alt: Funke Michaels, debout, prend la parole lors d’une table ronde à la London School of Economics
+photo_caption: Funke Michaels prend la parole à la London School of Economics.
+pillars_title: Nous faisons de la science des affaires un art.
+pillars_text: Quatre habitudes guident la façon dont les membres travaillent entre eux et avec leurs partenaires.
+team_up: Quand les membres s’associent
+read_collaboration: Découvrir cette collaboration
+people_title: Celles et ceux avec qui vous travailleriez
+all_profiles: Tous les profils
+profiles_label: Profils des membres
+
+pillars:
+  - title: Entrepreneuriat stratégique
+    text: Nous aidons les fondateurs à bâtir des entreprises prospères et bien informées, grâce à des conseils stratégiques et à un appui concret.
+  - title: Innovation frugale
+    text: Nous créons des solutions pratiques et utiles en tirant le meilleur parti des ressources disponibles.
+  - title: Collaboration mondiale
+    text: Nous réunissons des fondateurs et des partenaires d’Afrique, du Royaume-Uni et des Caraïbes.
+  - title: Apprendre et transmettre
+    text: Nous progressons en partageant nos connaissances et en nous accompagnant les uns les autres.
+
+members_text: Des fondateurs, des dirigeants et des spécialistes avec qui bâtir vos projets. Ouvrez un profil pour découvrir un parcours et prendre contact.
+collaborations_text: Ce qui se passe quand des membres mettent leurs réseaux et leurs compétences au service d’un même problème.
+no_collaborations: Les nouvelles collaborations apparaîtront ici.
+about_title: Un collectif de fondateurs, concret et international
+about_photo_alt: Trois membres d’Admanus Group souriantes dans un amphithéâtre
+what_we_do: Ce que nous faisons
+motto_intro: Notre devise est
+motto_meaning: "la prudence et la créativité, réunies."
+portrait_of: Portrait de
+collaboration_label: Collaboration
+
+cta_title: Votre projet dépasse les frontières ?
+cta_text: Dites-nous sur quoi vous travaillez, et où. Nous vous orienterons vers les membres qui connaissent ce terrain.
+cta_button: Écrire au groupe
+
+# Used until the Sheet has an "About the Group (FR)" column. Update it if the English text changes.
+about_the_group: Admanus Group est un collectif de fondateurs aux parcours variés, principalement dans l’agritech, présents au Kenya, au Rwanda, au Ghana, au Nigeria, au Royaume-Uni et dans les Caraïbes. Guidés par l’innovation frugale et un engagement de neutralité objective, nous avançons par l’enseignement, l’apprentissage et l’entrepreneuriat stratégique. Grâce à des partenariats choisis et à une approche à la fois concrète et internationale, nous faisons de la science des affaires un art, pour bâtir des entreprises prospères et bien informées.
+
+months:
+  January: Janvier
+  February: Février
+  March: Mars
+  April: Avril
+  May: Mai
+  June: Juin
+  July: Juillet
+  August: Août
+  September: Septembre
+  October: Octobre
+  November: Novembre
+  December: Décembre

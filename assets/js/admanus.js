@@ -11,7 +11,7 @@
   function setMenu(open) {
     nav.classList.toggle('is-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.textContent = open ? 'Close' : 'Menu';
+    menuButton.textContent = open ? menuButton.dataset.close : menuButton.dataset.open;
   }
 
   menuButton.addEventListener('click', function () {

@@ -1,0 +1,3 @@
+{%- assign shown_date = include.item['Date'] -%}
+{%- for month in t.months -%}{%- assign shown_date = shown_date | replace: month[0], month[1] -%}{%- endfor -%}
+{{ shown_date | escape }}

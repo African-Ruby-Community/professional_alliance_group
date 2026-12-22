@@ -1,6 +1,6 @@
 [![CI](https://github.com/African-Ruby-Community/professional_alliance_group/actions/workflows/ci.yml/badge.svg)](https://github.com/African-Ruby-Community/professional_alliance_group/actions/workflows/ci.yml)
-![Jekyll](https://img.shields.io/badge/Jekyll-4.3.3-blue.svg?logo=jekyll)
-![Ruby](https://img.shields.io/badge/ruby-3.4.4-red.svg?logo=ruby)
+![Jekyll](https://img.shields.io/badge/Jekyll-4.4-blue.svg?logo=jekyll)
+![Ruby](https://img.shields.io/badge/ruby-4.0-red.svg?logo=ruby)
 
 # Professional Alliance Group
 
@@ -92,4 +92,10 @@ The site uses data from Google Sheets for members, groups, projects, and project
 3. Run `make serve` to start the Jekyll server and view the updated site.
 
 
-For more detailed information about the data synchronization and file generation process, see the [_build/README.md](_build/README.md) file.
+Member email, WhatsApp, and phone columns are dropped during the sync, so they never reach the site.
+
+## Languages
+
+The site is in English and French (`/fr/`). Fixed text lives in `_data/i18n/en.yml` and `_data/i18n/fr.yml`.
+
+To translate Sheet content, add a column with the same name followed by `(FR)`, such as `Full Bio (FR)` or `Headline (FR)`. Empty or missing translations fall back to the original text.

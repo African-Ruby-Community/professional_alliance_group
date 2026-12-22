@@ -1,16 +1,7 @@
 ---
-layout: application
+layout: members
 permalink: /members
 title: "Members"
-description: "Meet the founders and operators of Admanus Group."
+description: "Meet the founders, executives, and specialists of Admanus Group, from agritech and coffee to telecoms and fintech."
+translated: true
 ---
-<header class="page-head wrap">
-  <h1 data-lines>Members</h1>
-  <p class="lead">Founders, executives, and specialists you can build with. Open a profile to see their background and how to reach them.</p>
-</header>
-<section class="wrap member-grid" aria-label="Member profiles">
-  {%- for member in site.data.new_remote.members %}
-  {% include member_block.liquid member=member bio=true %}
-  {%- endfor %}
-</section>
-{% include cta.liquid %}

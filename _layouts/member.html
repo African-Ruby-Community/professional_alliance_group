@@ -1,11 +1,12 @@
 ---
 layout: application
 ---
+{%- include locale.liquid -%}
 <article class="wrap profile">
   <div class="profile-side">
     <div class="member-photo">
       {%- if page['Image URL'] and page['Image URL'] != '' %}
-      <img src="{{ page['Image URL'] }}" alt="Portrait of {{ page['Full Name'] | escape }}" referrerpolicy="no-referrer" width="600" height="720">
+      <img src="{{ page['Image URL'] }}" alt="{{ t.portrait_of }} {{ page['Full Name'] | escape }}" referrerpolicy="no-referrer" width="600" height="720">
       {%- else %}
       {% include mark.liquid %}
       {%- endif %}
@@ -14,20 +15,20 @@ layout: application
   </div>
   <div>
     <h1 data-lines>{{ page['Full Name'] | escape }}</h1>
-    <ul class="profile-roles">
+    <ul class="profile-roles"{% include lang_attr.liquid item=page column="Headline" %}>
       {%- assign roles = page['Headline'] | strip | split: '|' -%}
       {%- for role in roles %}
       <li>{{ role | strip | escape }}</li>
       {%- endfor %}
     </ul>
-    <div class="prose">{{ page['Full Bio'] | markdownify }}</div>
+    <div class="prose"{% include lang_attr.liquid item=page column="Full Bio" %}>{{ page['Full Bio'] | markdownify }}</div>
 
-    {%- for collaboration in site.data.new_remote.collaborations -%}
+    {%- for collaboration in collaborations -%}
     {%- assign involved = collaboration.collaborators | where: 'permalink', page.url -%}
     {%- if involved.size > 0 %}
-    <a class="profile-collaboration" href="{{ '/collaborations' | relative_url }}#{{ collaboration['Name'] | slugify }}">
-      <span>Collaboration, {{ collaboration['Date'] | escape }}</span>
-      <strong>{{ collaboration['Name'] | escape }}</strong>
+    <a class="profile-collaboration" href="{{ prefix | append: '/collaborations' | relative_url }}#{{ collaboration['Name'] | slugify }}">
+      <span>{{ t.collaboration_label }}, {% include date.liquid item=collaboration %}</span>
+      <strong{% include lang_attr.liquid item=collaboration column="Name" %}>{{ collaboration['Name'] | escape }}</strong>
     </a>
     {%- endif -%}
     {%- endfor %}

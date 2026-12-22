@@ -1,0 +1,51 @@
+{%- assign org_id = '/' | absolute_url | append: '#organization' -%}
+{%- if page['Full Name'] -%}
+{%- assign person_links = 'Website 1,Website 2,Social Media Link 1,Social Media Link 2' | split: ',' -%}
+{%- assign same_as = '' | split: '' -%}
+{%- for column in person_links -%}{%- assign link_url = page[column] | default: '' | strip -%}{%- if link_url != '' -%}{%- assign same_as = same_as | push: link_url -%}{%- endif -%}{%- endfor %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": {{ lang | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ page['Full Name'] | strip | jsonify }},
+    "description": {{ page['Short Bio (150 chars)'] | default: '' | strip | jsonify }},
+    "jobTitle": {{ page['Headline'] | default: '' | strip | split: '|' | first | default: '' | strip | jsonify }},
+    {%- if page['Image URL'] and page['Image URL'] != '' %}
+    "image": {{ page['Image URL'] | jsonify }},
+    {%- endif %}
+    "sameAs": {{ same_as | jsonify }},
+    "memberOf": { "@type": "Organization", "@id": {{ org_id | jsonify }}, "name": "Admanus Group" }
+  }
+}
+</script>
+{%- elsif page.layout == 'home' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ org_id | jsonify }},
+      "name": "Admanus Group",
+      "url": {{ '/' | absolute_url | jsonify }},
+      "logo": {{ '/images/favicons/android-chrome-512x512.png' | absolute_url | jsonify }},
+      {%- if group['Email Address'] and group['Email Address'] != '' %}
+      "email": {{ group['Email Address'] | jsonify }},
+      {%- endif %}
+      "description": {{ about_text | jsonify }}
+    },
+    {
+      "@type": "WebSite",
+      "name": "Admanus Group",
+      "url": {{ '/' | absolute_url | jsonify }},
+      "inLanguage": ["en", "fr"],
+      "publisher": { "@id": {{ org_id | jsonify }} }
+    }
+  ]
+}
+</script>
+{%- endif %}

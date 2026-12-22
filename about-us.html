@@ -1,24 +1,7 @@
 ---
-layout: application
+layout: about
 permalink: /about-us
 title: "About"
 description: "Admanus Group is a diverse collective of founders, primarily in agritech, across Africa, the UK, and the Caribbean."
+translated: true
 ---
-{%- assign group = site.data.new_remote.about_the_group[0] -%}
-<header class="page-head wrap">
-  <h1 data-lines>A practical, global collective of founders</h1>
-</header>
-<section class="wrap about-intro">
-  <img src="{{ '/images/about_members.webp' | relative_url }}" alt="Three Admanus Group members smiling in a lecture theatre" width="1184" height="864">
-  <p class="lead">{{ group['About the Group'] | remove: 'Prudentia et Creativitas.' | strip | escape }}</p>
-</section>
-<section class="dark" data-slope>
-  <div class="wrap">
-    <div class="section-head">
-      <h2 data-lines>What we do</h2>
-      <p>Our motto is <span lang="la">Prudentia et Creativitas</span>: prudence and creativity, held together.</p>
-    </div>
-    {% include pillars.liquid %}
-  </div>
-</section>
-{% include cta.liquid %}

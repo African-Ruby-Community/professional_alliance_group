@@ -1,12 +1,11 @@
-{%- assign group = site.data.new_remote.about_the_group[0] -%}
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <p class="motto" lang="la">Prudentia et Creativitas</p>
       <ul>
-        <li><a href="{{ '/about-us' | relative_url }}">About</a></li>
-        <li><a href="{{ '/members' | relative_url }}">Members</a></li>
-        <li><a href="{{ '/collaborations' | relative_url }}">Collaborations</a></li>
+        <li><a href="{{ prefix | append: '/about-us' | relative_url }}">{{ t.about }}</a></li>
+        <li><a href="{{ prefix | append: '/members' | relative_url }}">{{ t.members }}</a></li>
+        <li><a href="{{ prefix | append: '/collaborations' | relative_url }}">{{ t.collaborations }}</a></li>
       </ul>
       {%- if group['Email Address'] and group['Email Address'] != '' %}
       <a href="mailto:{{ group['Email Address'] }}">{{ group['Email Address'] }}</a>

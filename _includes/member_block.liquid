@@ -9,9 +9,9 @@
       {%- endif %}
     </div>
     <h3>{{ member['Full Name'] | escape }}</h3>
-    <p class="member-role">{{ member['Headline'] | strip | split: '|' | first | strip | escape }}</p>
+    <p class="member-role"{% include lang_attr.liquid item=member column="Headline" %}>{{ member['Headline'] | strip | split: '|' | first | strip | escape }}</p>
   </a>
   {%- if include.bio %}
-  <p class="member-bio">{{ member['Short Bio (150 chars)'] | escape }}</p>
+  <p class="member-bio"{% include lang_attr.liquid item=member column="Short Bio (150 chars)" %}>{{ member['Short Bio (150 chars)'] | escape }}</p>
   {%- endif %}
 </article>

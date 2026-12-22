@@ -1,5 +1,4 @@
-{%- assign default_description = 'Founders across Africa, the UK, and the Caribbean, building ventures together.' -%}
-{%- assign description = page.description | default: page['Short Bio (150 chars)'] | default: default_description | strip_newlines | escape -%}
+{%- assign description = page.description | default: page['Short Bio (150 chars)'] | default: t.hero_text | strip_newlines | escape -%}
 {%- assign title = page['Full Name'] | default: page.title | default: 'Admanus Group' -%}
 {%- unless title contains 'Admanus Group' -%}{%- assign title = title | append: ' | Admanus Group' -%}{%- endunless -%}
 {%- assign share_image = page['Image URL'] -%}
@@ -9,6 +8,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title | escape }}</title>
   <meta name="description" content="{{ description }}">
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- endif %}
+  {%- if url_fr != '' %}
+  <link rel="alternate" hreflang="en" href="{{ url_en | absolute_url }}">
+  <link rel="alternate" hreflang="fr" href="{{ url_fr | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ url_en | absolute_url }}">
+  {%- endif %}
   <meta name="theme-color" content="#f5f7fc">
 
   <link rel="icon" href="{{ '/images/favicons/favicon.ico' | relative_url }}" sizes="any">
@@ -23,9 +32,11 @@
   <meta property="og:description" content="{{ description }}">
   <meta property="og:image" content="{{ share_image }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if page['Full Name'] %}profile{% else %}website{% endif %}">
+  <meta property="og:locale" content="{{ t.locale }}">
   <meta property="og:site_name" content="Admanus Group">
   <meta name="twitter:card" content="summary_large_image">
 
+  {% include structured_data.liquid %}
   {% include google_analytics.liquid %}
 </head>

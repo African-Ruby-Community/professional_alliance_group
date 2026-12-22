@@ -74,6 +74,7 @@ h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 650; letter-spacing:
 .site-header ul { display: flex; gap: 32px; }
 .site-header nav a { display: block; padding: 12px 0; font-weight: 550; text-decoration: none; }
 .site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.language { padding-left: 32px; border-left: 1px solid var(--line); }
 .menu-button { display: none; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--mist); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 
 /* Home: opening */
@@ -223,6 +224,7 @@ h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 650; letter-spacing:
   .js .site-header nav.is-open { display: block; }
   .js .site-header ul { display: block; }
   .js .site-header nav a { font-size: 1.75rem; font-weight: 650; letter-spacing: -0.02em; }
+  .js .language { padding-left: 0; border-left: 0; }
   html:not(.js) .site-header .wrap { flex-wrap: wrap; }
 }
 

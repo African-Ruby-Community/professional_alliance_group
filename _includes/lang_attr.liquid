@@ -1,0 +1,6 @@
+{%- comment -%} Marks English Sheet text that has no translation yet, so screen readers and search engines read it correctly. {%- endcomment -%}
+{%- if page.lang and page.lang != 'en' -%}
+{%- capture translated_column -%}{{ include.column }} ({{ page.lang | upcase }}){%- endcapture -%}
+{%- assign translated_value = include.item[translated_column] | default: '' | strip -%}
+{%- if translated_value == '' %} lang="en"{% endif -%}
+{%- endif -%}

@@ -1,0 +1,16 @@
+---
+layout: application
+---
+{%- include locale.liquid -%}
+<header class="page-head wrap">
+  <h1 data-lines>{{ t.collaborations }}</h1>
+  <p class="lead">{{ t.collaborations_text }}</p>
+</header>
+<div class="wrap collaboration-list">
+  {%- for collaboration in collaborations %}
+  {% include collaboration_block.liquid collaboration=collaboration %}
+  {%- else %}
+  <p>{{ t.no_collaborations }}</p>
+  {%- endfor %}
+</div>
+{% include cta.liquid %}

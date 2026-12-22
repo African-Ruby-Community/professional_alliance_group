@@ -12,10 +12,10 @@
     {% include collaborators.liquid people=collaboration.collaborators %}
   </div>
   <div class="collaboration-copy">
-    <p class="collaboration-date">{{ collaboration['Date'] | escape }}</p>
-    <h2>{{ collaboration['Name'] | escape }}</h2>
-    <p class="lead">{{ collaboration['Short Decription'] | escape }}</p>
-    <div class="prose">
+    <p class="collaboration-date">{% include date.liquid item=collaboration %}</p>
+    <h2{% include lang_attr.liquid item=collaboration column="Name" %}>{{ collaboration['Name'] | escape }}</h2>
+    <p class="lead"{% include lang_attr.liquid item=collaboration column="Short Decription" %}>{{ collaboration['Short Decription'] | escape }}</p>
+    <div class="prose"{% include lang_attr.liquid item=collaboration column="Long Decription" %}>
       {{ collaboration['Long Decription'] | replace: list_start, list_fixed | markdownify }}
     </div>
   </div>

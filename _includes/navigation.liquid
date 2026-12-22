@@ -1,13 +1,16 @@
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">{{ t.skip }}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ '/images/logo/ag_logo_coloured.png' | relative_url }}" alt="Admanus Group home" width="282" height="52"></a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Main">
+    <a class="site-logo" href="{{ prefix | append: '/' | relative_url }}"><img src="{{ '/images/logo/ag_logo_coloured.png' | relative_url }}" alt="{{ t.home_label }}" width="282" height="52"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-open="{{ t.menu }}" data-close="{{ t.close }}">{{ t.menu }}</button>
+    <nav id="site-nav" aria-label="{{ t.main_nav }}">
       <ul>
-        <li><a href="{{ '/about-us' | relative_url }}"{% if page.url contains '/about-us' %} aria-current="page"{% endif %}>About</a></li>
-        <li><a href="{{ '/members' | relative_url }}"{% if page.url contains '/members' %} aria-current="page"{% endif %}>Members</a></li>
-        <li><a href="{{ '/collaborations' | relative_url }}"{% if page.url contains '/collaborations' %} aria-current="page"{% endif %}>Collaborations</a></li>
+        <li><a href="{{ prefix | append: '/about-us' | relative_url }}"{% if page.url contains '/about-us' %} aria-current="page"{% endif %}>{{ t.about }}</a></li>
+        <li><a href="{{ prefix | append: '/members' | relative_url }}"{% if page.url contains '/members' %} aria-current="page"{% endif %}>{{ t.members }}</a></li>
+        <li><a href="{{ prefix | append: '/collaborations' | relative_url }}"{% if page.url contains '/collaborations' %} aria-current="page"{% endif %}>{{ t.collaborations }}</a></li>
+        {%- if url_fr != '' %}
+        <li class="language"><a href="{% if lang == 'fr' %}{{ url_en | relative_url }}{% else %}{{ url_fr | relative_url }}{% endif %}" hreflang="{{ t.switch_code }}" lang="{{ t.switch_code }}">{{ t.switch_to }}</a></li>
+        {%- endif %}
       </ul>
     </nav>
   </div>

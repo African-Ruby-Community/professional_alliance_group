@@ -1,18 +1,7 @@
 ---
-layout: application
+layout: collaborations
 permalink: /collaborations
 title: "Collaborations"
-description: "Ventures and projects that Admanus Group members are building together."
+description: "Ventures and projects that Admanus Group members are building together across Africa, the UK, and the Caribbean."
+translated: true
 ---
-<header class="page-head wrap">
-  <h1 data-lines>Collaborations</h1>
-  <p class="lead">What happens when members bring their networks and skills to the same problem.</p>
-</header>
-<div class="wrap collaboration-list">
-  {%- for collaboration in site.data.new_remote.collaborations %}
-  {% include collaboration_block.liquid collaboration=collaboration %}
-  {%- else %}
-  <p>New collaborations will appear here.</p>
-  {%- endfor %}
-</div>
-{% include cta.liquid %}
