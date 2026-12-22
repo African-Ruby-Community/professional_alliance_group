@@ -92,7 +92,7 @@ The site uses data from Google Sheets for members, groups, projects, and project
 3. Run `make serve` to start the Jekyll server and view the updated site.
 
 
-Member email, WhatsApp, and phone columns are dropped during the sync, so they never reach the site.
+Only the member columns listed in `PUBLIC_MEMBER_COLUMNS` in `_build/google_service_account.rb` are published. Every other column, such as email, WhatsApp, or phone, is dropped during the sync. To show a new column on the site, add it to that list.
 
 ## Languages
 

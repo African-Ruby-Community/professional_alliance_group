@@ -18,14 +18,12 @@ install:
 	gem install bundler jekyll
 	bundle config set --local path 'vendor/bundle'
 	bundle install
-	bundle update
 
 ## setup: First time setup: install bundler and jekyll, then serve the site
 setup:
 	gem install bundler jekyll
 	bundle config set --local path 'vendor/bundle'
 	bundle install
-	bundle update
 	bundle exec jekyll serve --config $(CONFIGS)
 
 ## sync: Sync data from Google Sheets to _data/new_remote

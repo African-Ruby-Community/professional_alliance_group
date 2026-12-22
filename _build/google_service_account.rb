@@ -31,8 +31,12 @@ SHEETS = begin
     raw.split(',').map(&:strip)
   end
 end
-# Member contact details stay in the Google Sheet. They are never written to the site's data files.
-PRIVATE_MEMBER_COLUMN = /e-?mail|whatsapp|phone|mobile/i
+# The only member columns that are published, along with their translations such as "Full Bio (FR)".
+# Any other column, such as contact details, stays in the Google Sheet.
+PUBLIC_MEMBER_COLUMNS = [
+  'Member Number', 'Full Name', 'Headline', 'Short Bio (150 chars)', 'Full Bio', 'Image URL',
+  'Website 1', 'Website 2', 'Social Media Link 1', 'Social Media Link 2', 'permalink'
+].freeze
 # The only member fields that collaboration pages need. Everything else is left out.
 COLLABORATOR_FIELDS = ['Full Name', 'Headline', 'Image URL', 'permalink'].freeze
 # Extra site languages. A column such as "Full Bio (FR)" replaces "Full Bio" on the French pages.
@@ -107,8 +111,12 @@ def process_sheet_data(data, members_by_number)
   end
 end
 
-def remove_private_member_columns(data)
-  data.each { |member| member.reject! { |column, _value| column.to_s.match?(PRIVATE_MEMBER_COLUMN) } }
+def keep_public_member_columns(data)
+  suffixes = [''] + TRANSLATIONS.map { |lang| " (#{lang.upcase})" }
+  allowed = PUBLIC_MEMBER_COLUMNS.product(suffixes).map(&:join)
+  skipped = data.flat_map(&:keys).uniq - allowed
+  Jekyll.logger.info 'Members:', "Columns not published: #{skipped.join(', ')}" if skipped.any?
+  data.map { |member| member.slice(*allowed) }
 end
 
 def translated_columns(item, lang)
@@ -149,7 +157,7 @@ SHEETS.each do |sheet|
   members_by_number = requires_collaborator_resolution?(sheet) ? load_members_index : nil
 
   process_sheet_data(data, members_by_number)
-  remove_private_member_columns(data) if sheet.to_s.downcase == 'members'
+  data = keep_public_member_columns(data) if sheet.to_s.downcase == 'members'
 
   write_data(sheet, data)
   next unless TRANSLATED_SHEETS.include?(sheet.to_s.downcase)
